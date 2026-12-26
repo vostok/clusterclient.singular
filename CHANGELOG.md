@@ -1,3 +1,7 @@
+## 0.1.34 (26-12-2026)
+
+Ultra-minot optimization
+
 ## 0.1.33 (11-11-2025)
 
 fix: use timeout settings from singular when service-mesh enabled  
