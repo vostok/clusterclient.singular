@@ -1,6 +1,7 @@
 ﻿using System;
 using JetBrains.Annotations;
 using Vostok.Clusterclient.Core;
+using Vostok.Clusterclient.Core.Model;
 using Vostok.Clusterclient.Core.Modules;
 using Vostok.Clusterclient.Core.Ordering.Weighed;
 using Vostok.Clusterclient.Core.Ordering.Weighed.Relative;
@@ -45,9 +46,10 @@ namespace Vostok.Clusterclient.Singular
 
             configuration.RequestTransforms.Add(
                 new AdHocRequestTransform(
-                    request => request
-                        .WithHeader(SingularHeaders.Environment, settings.TargetEnvironment)
-                        .WithHeader(SingularHeaders.Service, settings.TargetService)));
+                    request => request.WithHeaders(
+                        (request.Headers ?? Headers.Empty)
+                            .Set(SingularHeaders.Environment, settings.TargetEnvironment)
+                            .Set(SingularHeaders.Service, settings.TargetService))));
 
             configuration.TargetEnvironment = settings.TargetEnvironment;
             configuration.TargetServiceName = !settings.DisableLocalSingular && ServiceMeshEnvironmentInfo.UseLocalSingular
